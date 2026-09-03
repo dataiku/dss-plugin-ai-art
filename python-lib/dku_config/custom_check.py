@@ -16,7 +16,7 @@ DEFAULT_ERROR_MESSAGES = {
     'between': 'Should be between {op[0]} and {op[1]} inclusive (Currently {value}).',
     'between_strict': 'Should be between {op[0]} and {op[1]} exclusive (Currently {value}).',
     'is_type': 'Should be of type <class \'{op}\'> (Currently {value_type}).',
-    'is_castable': 'Should be castable to type {op}> (Currently {value} with type {value_type}.',
+    'is_castable': 'Should be castable to type {op} (Currently {value} with type {value_type}).',
     'custom': "There has been an unknown error.",
     'match': "Should match the following pattern: {op}.",
     'is_subset': 'Should be a subset of {op}. (Currently {value})',
@@ -24,7 +24,7 @@ DEFAULT_ERROR_MESSAGES = {
 
 
 class CustomCheckError(Exception):
-    """Exception raised when condition of CustomCheck are not met.
+    """Exception raised when conditions of CustomCheck are not met.
     """
     pass
 
@@ -34,7 +34,7 @@ class CustomCheck:
 
     Attributes:
         type (str): Type of the CustomCheck. Must have a related method having "_" before type name
-        op (Any, optional): Operator to compare the value to. Unnecessary for som checks
+        op (Any, optional): Operator to compare the value to. Unnecessary for some checks
         err_msg (str, optional): Custom message to display if check fails. Default is a generic message
     """
     def __init__(self, type,
@@ -44,7 +44,7 @@ class CustomCheck:
 
         Args:
             type (str): Type of the CustomCheck. Must have a related method having "_" before type name
-            op (Any, optional): Operator to compare the value to. Unnecessary for som checks
+            op (Any, optional): Operator to compare the value to. Unnecessary for some checks
             err_msg (str, optional): Custom message to display if check fails. Default is a generic message
         """
         self.type = type
@@ -65,11 +65,11 @@ class CustomCheck:
         self.handle_return(result, value)
 
     def handle_return(self, result: bool, value: Any):
-        """Checks whether the check has failed or pass
+        """Checks whether the check has failed or passed
 
         Args:
             result(bool): True if check has passed else False
-            value(Any): The value on which the test has been ran
+            value(Any): The value on which the test has been run
 
         Raises:
             CustomCheckError if check fails
@@ -106,7 +106,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         EMPTY_ENTRIES = [[], "", None]
         return value not in EMPTY_ENTRIES
@@ -118,7 +118,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value in self.op
 
@@ -129,7 +129,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value not in self.op
 
@@ -140,7 +140,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value == self.op
 
@@ -151,7 +151,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value > float(self.op)
 
@@ -162,7 +162,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value < float(self.op)
 
@@ -173,7 +173,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value >= float(self.op)
 
@@ -184,7 +184,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return value <= float(self.op)
 
@@ -195,7 +195,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return float(self.op[0]) <= value <= float(self.op[1])
 
@@ -206,7 +206,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return float(self.op[0]) < value < float(self.op[1])
 
@@ -217,7 +217,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return isinstance(value, self.op)
 
@@ -228,7 +228,7 @@ class CustomCheck:
             value(Any): Value to test
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         try:
             _ = self.op(value)
@@ -240,7 +240,7 @@ class CustomCheck:
         """Checks whether "op" attribute is true or false
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return self.op
 
@@ -248,7 +248,7 @@ class CustomCheck:
         """Checks whether "value" matches the regex provided in "op" attribute
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return not not re.match(self.op, value)
 
@@ -256,6 +256,6 @@ class CustomCheck:
         """Checks whether "value" is a subset of "op"
 
         Returns:
-            bool: Whether the check has succeed
+            bool: Whether the check has succeeded
         """
         return set(value).issubset(set(self.op))

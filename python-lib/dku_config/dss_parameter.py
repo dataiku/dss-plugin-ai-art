@@ -21,7 +21,7 @@ class DSSParameter:
         checks(list[dict], optional): Checks to run on provided value
         required(bool, optional): Whether the value can be None
         cast_to(type, optional): The type to cast the variable in
-        cast_to(Any, optional): The default value of the variable (If value is None)
+        default(Any, optional): The default value of the variable (If value is None)
     """
 
     def __init__(self, name: str, value: Any, label: str = None, checks: List[dict] = None, required: bool = False, cast_to: type = None, default: Any = None):
@@ -52,7 +52,7 @@ class DSSParameter:
             self.run_checks(self.checks)
 
     def cast_value(self):
-        """Cast the value if there is as cast_to attribute else return the value as it is
+        """Cast the value if there is a cast_to attribute else return the value as it is
         """
         if self.cast_to:
             self.run_checks([CustomCheck(type='is_castable', op=self.cast_to)])
@@ -63,13 +63,13 @@ class DSSParameter:
 
         Args:
             checks(list[Check]): Checks to run
-            raise_error(bool, optional): Whether to rise an error if a check fails
+            raise_error(bool, optional): Whether to raise an error if a check fails
 
         Returns:
             bool: Whether all checks have passed
 
         Raises:
-            DSSParameterError: Raises if at least on check fails and raise_error is True
+            DSSParameterError: Raises if at least one check fails and raise_error is True
         """
         for check in checks:
             try:
@@ -88,7 +88,7 @@ class DSSParameter:
             error(CustomCheckError): Errors met when running checks
 
         Raises:
-            DSSParameterError: Raises if at least on check fails
+            DSSParameterError: Raises if at least one check fails
         """
         raise DSSParameterError(self.format_failure_message(error))
 
